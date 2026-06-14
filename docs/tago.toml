@@ -1,5 +1,5 @@
 title       = "netease163"
-baseURL     = "https://netease163-cli-cli.tamnd.com/"
+baseURL     = "https://netease163-cli.tamnd.com/"
 description = "Browse NetEase 163 news articles (网易新闻)"
 contentDir  = "content"
 outputDir   = "public"
@@ -7,4 +7,4 @@ theme       = "tago-doks"
 syntaxHighlight = "true"
 
 [params]
-github = "https://github.com/tamnd/netease163-cli-cli"
+github = "https://github.com/tamnd/netease163-cli"
