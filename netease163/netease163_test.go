@@ -160,8 +160,8 @@ func TestChannelsList(t *testing.T) {
 	cfg := netease163.DefaultConfig()
 	c := netease163.NewClient(cfg)
 	channels := c.Channels()
-	if len(channels) != 6 {
-		t.Fatalf("got %d channels, want 6", len(channels))
+	if len(channels) != 12 {
+		t.Fatalf("got %d channels, want 12", len(channels))
 	}
 	found := false
 	for _, ch := range channels {
