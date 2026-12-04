@@ -24,21 +24,27 @@ const DefaultUserAgent = "netease163/dev (+https://github.com/tamnd/netease163-c
 
 // Config holds constructor parameters for the client.
 type Config struct {
-	BaseURL   string
-	UserAgent string
-	Rate      time.Duration
-	Timeout   time.Duration
-	Retries   int
+	BaseURL        string
+	ArticleBaseURL string // base for the 3g.163.com article detail API
+	CommentBaseURL string // base for comment.api.163.com
+	SearchBaseURL  string // base for so.163.com
+	UserAgent      string
+	Rate           time.Duration
+	Timeout        time.Duration
+	Retries        int
 }
 
 // DefaultConfig returns sensible defaults.
 func DefaultConfig() Config {
 	return Config{
-		BaseURL:   "https://news.163.com",
-		UserAgent: DefaultUserAgent,
-		Rate:      500 * time.Millisecond,
-		Timeout:   30 * time.Second,
-		Retries:   3,
+		BaseURL:        "https://news.163.com",
+		ArticleBaseURL: "https://3g.163.com",
+		CommentBaseURL: "https://comment.api.163.com",
+		SearchBaseURL:  "https://so.163.com",
+		UserAgent:      DefaultUserAgent,
+		Rate:           500 * time.Millisecond,
+		Timeout:        30 * time.Second,
+		Retries:        3,
 	}
 }
 
@@ -154,11 +160,16 @@ func (c *Client) do(ctx context.Context, url string) ([]byte, bool, error) {
 		return nil, false, fmt.Errorf("http %d", resp.StatusCode)
 	}
 
-	b, err := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
+	b, err := readBody(resp)
 	if err != nil {
 		return nil, true, err
 	}
 	return b, false, nil
+}
+
+// readBody reads up to 8 MB from the response body.
+func readBody(resp *http.Response) ([]byte, error) {
+	return io.ReadAll(io.LimitReader(resp.Body, 8<<20))
 }
 
 func (c *Client) pace() {

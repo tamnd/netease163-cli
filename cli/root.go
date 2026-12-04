@@ -89,6 +89,10 @@ netease163 is an independent tool and is not affiliated with NetEase.`,
 	root.AddCommand(
 		app.newsCmd(),
 		app.channelsCmd(),
+		app.articleCmd(),
+		app.hotCmd(),
+		app.searchCmd(),
+		app.commentsCmd(),
 		newVersionCmd(),
 	)
 	return root
